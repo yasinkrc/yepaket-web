@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-pine-950 font-sans text-cream/90 antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold tracking-tight text-cream;
+  }
+
+  ::selection {
+    background: theme('colors.sun.400');
+    color: theme('colors.pine.950');
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.sprout');
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-pine-200;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition
+      duration-200 will-change-transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-primary {
+    @apply btn bg-sprout text-pine-950 hover:bg-[#d6f56b];
+  }
+
+  .btn-ghost {
+    @apply btn border border-cream/20 text-cream hover:border-cream/40 hover:bg-cream/5;
+  }
+
+  .card {
+    @apply rounded-4xl border border-cream/10 bg-pine-900/60 backdrop-blur;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+/*
+ * Giriş animasyonları saf CSS ile yapılır: JS bir animasyonun ortasında
+ * duraksarsa bile "forwards" sayesinde içerik her zaman son (görünür) hâlde kalır.
+ */
+@keyframes yp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: uygulama zaten JS ile render edildiği için doğrudan animasyon. */
+  .hero-anim {
+    opacity: 0;
+    animation: yp-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Reveal: yalnızca JS öğeyi "kilitlediğinde" gizle; aksi hâlde görünür kalır. */
+  .reveal.is-armed {
+    opacity: 0;
+  }
+  .reveal.is-armed.is-visible {
+    animation: yp-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
