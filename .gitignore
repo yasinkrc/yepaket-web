@@ -32,3 +32,9 @@ pnpm-debug.log*
 
 # netlify
 .netlify
+
+# typescript incremental build info
+*.tsbuildinfo
+
+# claude code local
+.claude
